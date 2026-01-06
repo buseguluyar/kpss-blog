@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Slider Yönetimi - 4TAKADEMİ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background-color: #102a52;
+      color: #fff;
+      padding: 30px 20px;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .btn-logout {
+      background-color: #1f4375;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #4466a2;
+    }
+
+    .form-control, .form-control:focus {
+      border-color: #ccc;
+      box-shadow: none;
+    }
+
+    .btn-save {
+      background-color: #1f4375;
+      color: white;
+      font-weight: 600;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+    }
+
+    .btn-save:hover {
+      background-color: #4466a2;
+    }
+
+table img {
+  max-height: 150px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+
+    .btn-edit {
+      background-color: #1f4375;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .btn-edit:hover {
+      background-color: #4466a2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>4TAKADEMİ.COM</h2>
+  <a href="admin.html">Anasayfa</a>
+  <a href="posts.html">Gönderiler</a>
+  <a href="add-post.html">Gönderi Ekle</a>
+  <a href="slider-settings.html">Slider Yönetimi</a>
+  <a href="footer-settings.html">Footer Yönetimi</a>
+  <a href="countdown-settings.html">Geri Sayım</a>
+  <a href="settings.html">Ayarlar</a>
+</div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h2>Slider Yönetimi</h2>
+    <button class="btn-logout" id="logoutBtn">Çıkış yap</button>
+  </div>
+
+  <form id="sliderForm">
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Başlık" name="title" required>
+    </div>
+    <div class="mb-3">
+      <textarea class="form-control" placeholder="Açıklama" name="description" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+      <input type="file" class="form-control" name="image" required>
+    </div>
+    <div class="mb-3">
+      <input type="url" class="form-control" placeholder="İsteğe Bağlı Link" name="link">
+    </div>
+    <button type="submit" class="btn btn-save">Slider Kaydet</button>
+  </form>
+
+  <hr class="my-4" />
+
+  <h4>Ekli Sliderlar</h4>
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Resim</th>
+        <th>Başlık</th>
+        <th>Açıklama</th>
+        <th>Link</th>
+        <th>İşlemler</th>
+      </tr>
+    </thead>
+    <tbody id="sliderTableBody"></tbody>
+  </table>
+</div>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("token");
+  window.location.href = "login-register.html";
+});
+
+document.getElementById("sliderForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  const formData = new FormData(form);
+
+  try {
+    const res = await fetch("http://localhost:5000/api/sliders", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert("Hata: " + data.message);
+      return;
+    }
+
+    alert("Slider başarıyla eklendi.");
+    form.reset();
+    loadSliders();
+  } catch (err) {
+    alert("Sunucu hatası: " + err.message);
+  }
+});
+
+async function loadSliders() {
+  try {
+    const res = await fetch("http://localhost:5000/api/sliders");
+    const sliders = await res.json();
+
+    const tbody = document.getElementById("sliderTableBody");
+    tbody.innerHTML = "";
+
+    sliders.forEach(slider => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><img src="${slider.image}" alt="Slider"/></td>
+        <td>${slider.title}</td>
+        <td>${slider.description || '-'}</td>
+        <td>${slider.link ? `<a href="${slider.link}" target="_blank">Link</a>` : "-"}</td>
+        <td>
+          <a href="slider-edit.html?id=${slider.id}" class="btn btn-edit">Düzenle</a>
+          <button class="btn btn-sm btn-danger" onclick="deleteSlider(${slider.id})">Sil</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+
+  } catch (err) {
+    console.error("Sliderlar yüklenemedi:", err);
+  }
+}
+
+async function deleteSlider(id) {
+  if (!confirm("Bu slider'ı silmek istiyor musunuz?")) return;
+
+  try {
+    const res = await fetch(`http://localhost:5000/api/sliders/${id}`, {
+      method: "DELETE"
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert("Hata: " + data.message);
+      return;
+    }
+
+    alert("Slider silindi.");
+    loadSliders();
+  } catch (err) {
+    alert("Silme hatası: " + err.message);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", loadSliders);
+</script>
+
+</body>
+</html>

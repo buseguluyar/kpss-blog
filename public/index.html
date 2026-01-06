@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4TAKADEMİ Blog</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .topbar {
+      background-color: #0d214f;
+      color: #e0e0ff;
+      font-size: 0.9rem;
+      padding: 8px 0;
+      border-bottom: 1px solid #334;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 999;
+    }
+
+    .topbar-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 15px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 600;
+    }
+
+    .topbar-left a {
+      color: #d0d0ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .topbar-left a:hover {
+      text-decoration: underline;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding-top: 70px;
+      background-color: hsl(218, 41%, 15%);
+      color: #eee;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .container {
+      padding: 20px 0;
+    }
+
+    .main-content {
+      width: 100%;
+    }
+
+    article {
+      background: rgba(50, 45, 95, 0.75);
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(100, 90, 220, 0.8);
+      display: flex;
+      gap: 20px;
+      color: #dde;
+    }
+
+    article img {
+      width: 250px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: #444;
+    }
+
+    article .content {
+      flex: 1;
+    }
+
+    article h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #d6d6ff;
+    }
+
+    article p {
+      margin: 10px 0 20px;
+      line-height: 1.4;
+      color: #bbb;
+    }
+
+    article button {
+      background: #6e54d5;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    article button:hover {
+      background: #5942bb;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #a3aaff;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #b3b3ff;
+    }
+
+    .hero {
+      background: rgba(40, 35, 80, 0.4);
+      color: #c4c4ff;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 600;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 25px rgba(120, 100, 250, 0.7);
+    }
+
+    .countdown-box {
+      background: #eee8ff;
+      color: #001144;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      margin: 20px 0 40px;
+      font-weight: bold;
+      box-shadow: 0 0 12px rgba(190, 170, 255, 0.6);
+    }
+
+    .countdown-box h5 {
+      margin-bottom: 15px;
+    }
+
+    .countdown-values {
+      display: flex;
+      justify-content: space-around;
+      font-size: 1.2rem;
+    }
+
+    .countdown-card {
+      background: linear-gradient(to right, #e1dfe9, #dcaade, #e1dfe9);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      color: #1a1a33;
+      box-shadow: 0 0 20px rgba(100, 90, 255, 0.25);
+      margin-bottom: 40px;
+    }
+
+    .countdown-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #0e0a43;
+    }
+
+    .countdown-timer {
+      display: flex;
+      justify-content: space-around;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .countdown-timer div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-timer span {
+      font-size: 2rem;
+      color: #320088;
+    }
+
+    .countdown-dates {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 1rem;
+      background: #e1dfe9;
+      border-radius: 10px;
+      padding: 15px;
+      color: #333;
+    }
+
+    .footer {
+      background-color: #0d214f;
+      color: #e0e0ff;
+      font-size: 0.9rem;
+      padding: 10px 0;
+      border-top: 1px solid #334;
+      text-align: center;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero .card {
+      background: #f5f5ff;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(120, 120, 255, 0.3);
+      overflow: hidden;
+    }
+
+    .hero .card img {
+      max-height: 150px;
+      object-fit: cover;
+    }
+
+    .hero .card-body {
+      padding: 15px;
+      color: #222;
+    }
+
+    .hero .btn-primary {
+      background-color: #1f4375;
+      border: none;
+    }
+
+    .hero .btn-primary:hover {
+      background-color: #0e2c56;
+    }
+
+    .carousel {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(80, 80, 255, 0.5);
+    }
+
+    .carousel-inner {
+      height: 350px;
+    }
+
+    .carousel-item {
+      height: 100%;
+    }
+
+    .carousel-item img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .bottom-bar {
+      background-color: #0d214f;
+      color: #e0e0ff;
+      font-size: 0.9rem;
+      padding: 8px 0;
+      border-top: 1px solid #334;
+      position: relative;
+      width: 100vw;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+    }
+
+    .bottom-bar-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bottom-bar-container a {
+      color: #d0d0ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .bottom-bar-container a:hover {
+      text-decoration: underline;
+    }
+
+    .footbar {
+      background-color: #0d214f;
+      color: #f5f5ff;
+      padding: 15px 25px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-top: 1px solid #334;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+      width: 100vw;
+      left: 50%;
+      transform: translateX(-50%);
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="topbar-container">
+      <div class="topbar-left">
+        <a href="https://4takademi.com/yardim-merkezi/">❓ Sıkça Sorulanlar</a>
+        <a href="tel:+903124334044">📞 (312) 433 40 44</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#" style="color:#a3aaff; font-weight:700; font-size:1.3rem; margin-right:40px;">4TAKADEMİ</a>
+    <a href="index.html" style="color:#a3aaff; font-weight:600; font-size:1.1rem; margin-right:20px;">Ana Sayfa</a>
+    <a href="https://4takademi.com" target="_blank" style="color: #a3aaff;">4TAKADEMİ</a>
+    <a href="puan.html" style="color:#a3aaff; font-weight:600; font-size:1.1rem;">KPSS Puan Hesapla</a>
+    <a href="contact.html" style="color:#a3aaff; font-weight:600; font-size:1.1rem;">İletişim</a>
+  </nav>
+
+  <header>KPSS’ye Hazırlık Makaleleri</header>
+  <div class="hero">
+    <div id="carouselSlider" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner" id="sliderContainer">
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+
+
+  <div class="countdown-card">
+    <h3>📘 KPSS'ye kaç gün kaldı?</h3>
+    <div class="countdown-timer" id="countdown">
+      <div><span id="days">0</span><label>gün</label></div>
+      <div><span id="hours">0</span><label>saat</label></div>
+      <div><span id="minutes">0</span><label>dakika</label></div>
+      <div><span id="seconds">0</span><label>saniye</label></div>
+    </div>
+    <div class="countdown-dates">
+      <div>📅 <strong>Sınav Tarihi:</strong> <span id="examDateText">Yükleniyor...</span></div>
+      <div>✏️ <strong>Başvuru:</strong> <span id="startDateText"></span> - <span id="endDateText"></span></div>
+      <div>⚡ <strong>Geç Başvuru:</strong> <span id="lateStartText"></span> - <span id="lateEndText"></span></div>
+      <div>🎯 <strong>Sonuç Açıklama:</strong> <span id="resultDateText"></span></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <main class="main-content" id="mainContent"></main>
+  </div>
+
+  <div id="footerAdContainer" style="display: none; text-align:center; padding:20px;"></div>
+  </div>
+
+  <footer class="bottom-bar">
+    <div class="bottom-bar-container" style="justify-content: center;">
+      © 2025 4TAKADEMİ Blog
+    </div>
+  </footer>
+
+  <script>
+    async function getPosts() {
+      const res = await fetch('http://localhost:5000/api/posts');
+      return await res.json();
+    }
+
+    function getSnippet(content, maxLen = 120) {
+      const plain = content.replace(/<[^>]+>/g, "");
+      return plain.length > maxLen ? plain.slice(0, maxLen) + '...' : plain;
+    }
+
+    async function renderAll() {
+      const posts = (await getPosts()).sort((a, b) => new Date(b.date) - new Date(a.date));
+      window._POSTS = posts;
+      const main = document.getElementById('mainContent');
+      main.innerHTML = '';
+      posts.forEach(post => {
+        let imageSrc = post.image && post.image.trim() !== "" ? post.image : `https://picsum.photos/300/200?${post.id}`;
+        main.innerHTML += `
+      <article>
+        <img src="${imageSrc}" alt="Yazı görseli" />
+        <div class="content">
+          <h2>${post.title}</h2>
+          <p>${getSnippet(post.content)}</p>
+          <a href="blog.html?id=${post.id}">
+            <button>Devamını Oku</button>
+          </a>
+        </div>
+      </article>
+    `;
+      });
+    }
+
+    async function loadCountdown() {
+      try {
+        const res = await fetch("http://localhost:5000/api/countdown");
+        const data = await res.json();
+
+        const examDate = new Date(data.examDate);
+        const update = () => {
+          const now = new Date();
+          const diff = examDate - now;
+          if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "⏰ Sınav başladı!";
+            return;
+          }
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const m = Math.floor((diff / (1000 * 60)) % 60);
+          const s = Math.floor((diff / 1000) % 60);
+
+          document.getElementById("days").textContent = d;
+          document.getElementById("hours").textContent = h;
+          document.getElementById("minutes").textContent = m;
+          document.getElementById("seconds").textContent = s;
+        };
+
+        update();
+        setInterval(update, 1000);
+
+        document.getElementById("examDateText").textContent = new Date(data.examDate).toLocaleString("tr-TR");
+        document.getElementById("startDateText").textContent = new Date(data.startDate).toLocaleDateString("tr-TR");
+        document.getElementById("endDateText").textContent = new Date(data.endDate).toLocaleDateString("tr-TR");
+        document.getElementById("lateStartText").textContent = new Date(data.lateStart).toLocaleDateString("tr-TR");
+        document.getElementById("lateEndText").textContent = new Date(data.lateEnd).toLocaleDateString("tr-TR");
+        document.getElementById("resultDateText").textContent = new Date(data.resultDate).toLocaleDateString("tr-TR");
+
+      } catch (err) {
+        document.getElementById("countdown").textContent = "Sayaç yüklenemedi.";
+      }
+    }
+
+    async function loadSliders() {
+      try {
+        const res = await fetch('http://localhost:5000/api/sliders');
+        const sliders = await res.json();
+        const container = document.getElementById('sliderContainer');
+        container.innerHTML = '';
+
+        sliders.forEach((slider, index) => {
+          if (!slider.image) return;
+          const item = document.createElement('div');
+          item.className = index === 0 ? 'carousel-item active' : 'carousel-item';
+          item.innerHTML = `<img src="${slider.image}" class="d-block w-100" alt="slider">`;
+          container.appendChild(item);
+        });
+
+      } catch (err) {
+        console.error("Slider verileri alınamadı:", err);
+      }
+    }
+    async function loadFooterAd() {
+      try {
+        const res = await fetch('http://localhost:5000/api/footer');
+        const ad = await res.json();
+
+        if (ad.image && ad.link) {
+          const container = document.getElementById('footerAdContainer');
+          container.innerHTML = `
+        <a href="${ad.link}" target="_blank">
+          <img src="${ad.image}" alt="Footer Reklamı" style="width:100%; max-height:300px; object-fit:cover;">
+        </a>
+      `;
+          container.style.display = "block";
+        }
+      } catch (err) {
+        console.error("Footer reklamı yüklenemedi:", err);
+      }
+    }
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      loadSliders();
+      loadCountdown();
+      loadFooterAd();
+    });
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

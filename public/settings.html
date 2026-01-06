@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayarlar - Admin Paneli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: hsl(218, 41%, 15%);
+      color: #fff;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #102a52;
+      padding: 30px 20px;
+      color: #fff;
+      position: fixed;
+      height: 100vh;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 30px;
+      width: calc(100% - 220px);
+      background-color: #fff;
+      color: #000;
+      border-radius: 8px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      color: #102a52;
+    }
+
+    .btn-logout {
+      background-color: #d9534f;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background-color: #c9302c;
+    }
+
+    form label {
+      font-weight: 600;
+    }
+
+    .form-control, .form-select {
+      margin-bottom: 15px;
+    }
+
+    button.btn-save {
+      background-color: #1f4375;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button.btn-save:hover {
+      background-color: #4466a2;
+    }
+
+    .btn-logout {
+      background-color: #1f4375;    
+      color: white;               
+      border: none;             
+      padding: 8px 16px;          
+      border-radius: 4px;      
+      cursor: pointer;            
+      font-weight: 600;         
+      transition: background-color 0.3s ease; 
+    }
+
+    .btn-logout:hover {
+      background-color: #4466a2;    
+    }
+  </style>
+</head>
+<body>
+
+ <div class="sidebar">
+    <h2>4TAKADEMİ.COM</h2>
+    <a href="admin.html">Anasayfa</a>
+    <a href="posts.html">Gönderiler</a>
+    <a href="add-post.html">Gönderi Ekle</a>
+    <a href="slider-settings.html">Slider Yönetimi</a>
+    <a href="footer-settings.html">Footer Yönetimi</a>
+    <a href="countdown-settings.html">Geri Sayım</a>
+    <a href="settings.html">Ayarlar</a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h2>Ayarlar</h2>
+      <button class="btn-logout" id="logoutBtn">Çıkış yap</button>
+    </div>
+
+    <form id="settingsForm">
+      <div class="mb-3">
+        <label for="siteTitle" class="form-label">Site Adı</label>
+        <input type="text" id="siteTitle" class="form-control" placeholder="Site adını girin" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="adminEmail" class="form-label">Yönetici E-posta</label>
+        <input type="email" id="adminEmail" class="form-control" placeholder="E-posta adresi" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="siteDescription" class="form-label">Site Açıklaması</label>
+        <textarea id="siteDescription" class="form-control" rows="4" placeholder="Site açıklaması"></textarea>
+      </div>
+
+      <button type="submit" class="btn-save">Ayarları Kaydet</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login-register.html';
+    });
+
+    document.getElementById('settingsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Ayarlar kaydedildi (gerçek API entegrasyonu yapılmadı).');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login-register.html';
+    });
+
+    window.onload = loadPosts;
+  </script>
+
+</body>
+</html>

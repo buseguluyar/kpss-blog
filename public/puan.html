@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPSS Puan Hesaplama</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0d1b3d;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      padding: 30px;
+    }
+
+    .form-control {
+      max-width: 90px;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #a3aaff;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgb(244, 244, 247);
+      color: #0d1b3d;
+    }
+
+    label {
+      font-weight: 500;
+      min-width: 70px;
+    }
+
+    #sonucListesi li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="index.html" style="color:#a3aaff; font-weight:700; font-size:1.3rem; margin-right:40px;">4TAKADEMİ</a>
+    <a href="index.html" style="color:#a3aaff; font-weight:600; font-size:1.1rem; margin-right:20px;">Ana Sayfa</a>
+    <a href="https://4takademi.com" target="_blank" style="color: #a3aaff;">4TAKADEMİ</a>
+    <a href="puan.html" style="color:#a3aaff; font-weight:600; font-size:1.1rem;">KPSS Puan Hesapla</a>
+    <a href="contact.html" style="color:#a3aaff; font-weight:600; font-size:1.1rem;">İletişim</a>
+  </nav>
+
+  <div class="container">
+    <h1 class="mb-4 text-center">📊 KPSS Puan Hesaplama Aracı</h1>
+
+    <form id="puanForm" class="row">
+      <div class="col-md-6 d-flex flex-column justify-content-between">
+        <div>
+          <div class="card p-4 mb-3">
+            <h5>Genel Yetenek</h5>
+            <div class="d-flex align-items-center mb-2 gap-2">
+              <label>Doğru:</label>
+              <input type="number" id="gyDogru" class="form-control" />
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label>Yanlış:</label>
+              <input type="number" id="gyYanlis" class="form-control" />
+            </div>
+          </div>
+
+          <div class="card p-4 mb-3">
+            <h5>Genel Kültür</h5>
+            <div class="d-flex align-items-center mb-2 gap-2">
+              <label>Doğru:</label>
+              <input type="number" id="gkDogru" class="form-control" />
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <label>Yanlış:</label>
+              <input type="number" id="gkYanlis" class="form-control" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 mt-auto">
+          <h5>Eğitim Bilimleri</h5>
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label>Doğru:</label>
+            <input type="number" id="egitimDogru" class="form-control" />
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <label>Yanlış:</label>
+            <input type="number" id="egitimYanlis" class="form-control" />
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 d-flex">
+        <div class="card p-4 flex-fill">
+          <h5>Alan Bilgisi</h5>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">Hukuk:</label>
+            <input type="number" id="hukukDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="hukukYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">İktisat:</label>
+            <input type="number" id="iktisatDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="iktisatYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">İşletme:</label>
+            <input type="number" id="isletmeDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="isletmeYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">Maliye:</label>
+            <input type="number" id="maliyeDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="maliyeYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">Muhasebe:</label>
+            <input type="number" id="muhasebeDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="muhasebeYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">Çalışma Ekonomisi:</label>
+            <input type="number" id="calismaDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="calismaYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">İstatistik:</label>
+            <input type="number" id="istatistikDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="istatistikYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">Kamu Yönetimi:</label>
+            <input type="number" id="kamuDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="kamuYanlis" class="form-control" />
+          </div>
+
+          <div class="d-flex align-items-center mb-2 gap-2">
+            <label style="min-width:160px;">Uluslararası İlişkiler:</label>
+            <input type="number" id="uluslararasiDogru" class="form-control" />
+            <span>/</span>
+            <input type="number" id="uluslararasiYanlis" class="form-control" />
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-12 mt-3 text-center">
+        <button type="submit" class="btn btn-success">Puanı Hesapla</button>
+        <button type="reset" class="btn btn-secondary">Sıfırla</button>
+      </div>
+    </form>
+
+    <div id="sonuc" class="mt-4 d-none p-4 rounded" style="background-color: white; color: #0d1b3d;">
+      <h5 class="mb-3">Hesaplama Sonuçları</h5>
+      <ul id="sonucListesi" style="list-style: none; padding-left: 0;"></ul>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('puanForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      function al(id) {
+        return parseInt(document.getElementById(id).value) || 0;
+      }
+
+      const veri = {
+        genelYetenek: { dogru: al("gyDogru"), yanlis: al("gyYanlis") },
+        genelKultur: { dogru: al("gkDogru"), yanlis: al("gkYanlis") },
+        egitim: { dogru: al("egitimDogru"), yanlis: al("egitimYanlis") },
+        hukuk: { dogru: al("hukukDogru"), yanlis: al("hukukYanlis") },
+        iktisat: { dogru: al("iktisatDogru"), yanlis: al("iktisatYanlis") },
+        isletme: { dogru: al("isletmeDogru"), yanlis: al("isletmeYanlis") },
+        maliye: { dogru: al("maliyeDogru"), yanlis: al("maliyeYanlis") },
+        muhasebe: { dogru: al("muhasebeDogru"), yanlis: al("muhasebeYanlis") },
+        calisma: { dogru: al("calismaDogru"), yanlis: al("calismaYanlis") },
+        istatistik: { dogru: al("istatistikDogru"), yanlis: al("istatistikYanlis") },
+        kamu: { dogru: al("kamuDogru"), yanlis: al("kamuYanlis") },
+        uluslararasi: { dogru: al("uluslararasiDogru"), yanlis: al("uluslararasiYanlis") }
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/api/puan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(veri)
+        });
+        const data = await res.json();
+        const net = (d, y) => (d - y / 4).toFixed(2);
+
+        document.getElementById('sonucListesi').innerHTML = `
+          <li>Genel Yetenek: ${net(veri.genelYetenek.dogru, veri.genelYetenek.yanlis)} net</li>
+          <li>Genel Kültür: ${net(veri.genelKultur.dogru, veri.genelKultur.yanlis)} net</li>
+          <li>Eğitim Bilimleri: ${net(veri.egitim.dogru, veri.egitim.yanlis)} net</li>
+          <li><strong>📌 KPSS Puanı: <span style="font-size:1.5rem;">${data.puan}</span></strong></li>
+        `;
+        document.getElementById('sonuc').classList.remove('d-none');
+      } catch (err) {
+        alert("❌ Hesaplama sırasında bir hata oluştu.");
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

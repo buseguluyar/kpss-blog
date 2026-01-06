@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gönderi Detayı - 4TAKADEMİ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: #f8fafc;
+    }
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background-color: #102a52;
+      color: #fff;
+      padding: 30px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+    .main-content {
+      margin-left: 220px;
+      min-height: 100vh;
+      width: calc(100vw - 220px);
+      background: #f8fafc;
+    }
+    .logout-container {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-right: 40px;
+    }
+    .btn-logout {
+      background-color: #1f4375;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+    .btn-logout:hover {
+      background-color: #4466a2;
+    }
+    .post-detail-card {
+      margin: 0 auto;
+      margin-top: 40px;
+      max-width: 480px;
+      width: 100%;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 3px 16px rgba(16,42,82,0.10);
+      padding: 40px 32px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .detail-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1f4375;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .info-label {
+      font-weight: 600;
+      min-width: 65px;
+      color: #1f4375;
+    }
+    .info-value {
+      color: #222;
+      word-break: break-word;
+      flex: 1;
+    }
+    .back-link {
+      display: inline-block;
+      color: #1f4375;
+      margin-top: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 900px) {
+      .main-content { margin-left: 0; width: 100vw; }
+      .sidebar { display: none; }
+      .logout-container { padding-right: 0; }
+      .post-detail-card { max-width: 98vw; padding: 30px 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>4TAKADEMİ.COM</h2>
+    <a href="admin.html">Anasayfa</a>
+    <a href="posts.html">Gönderiler</a>
+    <a href="add-post.html">Gönderi Ekle</a>
+    <a href="slider-settings.html">Slider Yönetimi</a>
+    <a href="footer-settings.html">Footer Yönetimi</a>
+    <a href="countdown-settings.html">Geri Sayım</a>
+    <a href="settings.html">Ayarlar</a>
+  </div>
+
+  <div class="main-content">
+    <div class="logout-container">
+      <button class="btn-logout" id="logoutBtn">Çıkış yap</button>
+    </div>
+    <div class="post-detail-card">
+      <div class="detail-header">Gönderi Detayı</div>
+      <div class="info-row">
+        <span class="info-label">Başlık:</span>
+        <span class="info-value" id="title"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Tarih:</span>
+        <span class="info-value" id="meta"></span>
+      </div>
+      <div class="info-row" style="align-items: flex-start;">
+        <span class="info-label">İçerik:</span>
+        <span class="info-value" id="content"></span>
+      </div>
+      <a href="admin.html" class="back-link">← Geri dön</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login-register.html';
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const postId = urlParams.get('id');
+
+    async function loadPost() {
+      const res = await fetch('http://localhost:5000/api/posts');
+      const posts = await res.json();
+      const post = posts.find(p => p.id === parseInt(postId));
+      if (!post) {
+        document.getElementById('title').textContent = 'Gönderi bulunamadı!';
+        document.getElementById('meta').textContent = '';
+        document.getElementById('content').textContent = '';
+        return;
+      }
+      document.getElementById('title').textContent = post.title;
+      document.getElementById('meta').textContent = new Date(post.date).toLocaleDateString('tr-TR');
+      document.getElementById('content').textContent = post.content;
+    }
+    loadPost();
+  </script>
+</body>
+</html>

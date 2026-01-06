@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4TAKADEMİ Admin Paneli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background-color: #102a52;
+      color: #fff;
+      padding: 30px 20px;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .count-boxes {
+      display: flex;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .count-box {
+      flex: 1;
+      border: 1px solid #ddd;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    table th, table td {
+      vertical-align: middle;
+    }
+
+    .btn-logout {
+      background-color: #1f4375;  
+      color: white;   
+      border: none;   
+      padding: 8px 16px; 
+      border-radius: 4px; 
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease; 
+    }
+
+    .btn-logout:hover {
+      background-color: #4466a2;  
+    }
+
+    .btn-edit {
+      background-color: #1f4375;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      margin-right: 8px;
+    }
+    .btn-edit:hover {
+      background-color: #4466a2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>4TAKADEMİ.COM</h2>
+    <a href="admin.html">Anasayfa</a>
+    <a href="posts.html">Gönderiler</a>
+    <a href="add-post.html">Gönderi Ekle</a>
+    <a href="slider-settings.html">Slider Yönetimi</a>
+    <a href="footer-settings.html">Footer Yönetimi</a>
+    <a href="countdown-settings.html">Geri Sayım</a>
+    <a href="settings.html">Ayarlar</a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar mb-4">
+      <h2>Anasayfa</h2>
+      <button class="btn-logout" id="logoutBtn">Çıkış yap</button>
+    </div>
+
+    <div class="count-boxes">
+      <div class="count-box">
+        <h4 id="postCount">0</h4>
+        <p>Gönderiler</p>
+      </div>
+      <div class="count-box">
+        <h4 id="categoryCount">0</h4>
+        <p>Kategoriler</p>
+      </div>
+      <div class="count-box">
+        <h4 id="commentCount">0</h4>
+        <p>Yorumlar</p>
+      </div>
+    </div>
+
+    <h5 class="mb-3">Gönderileri Yönet</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Başlık</th>
+          <th>Tarih</th>
+          <th>Eylemler</th>
+        </tr>
+      </thead>
+      <tbody id="postTableBody">
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    async function loadPosts() {
+      try {
+        const res = await fetch('http://localhost:5000/api/posts');
+        const posts = await res.json();
+
+        const tbody = document.getElementById('postTableBody');
+        tbody.innerHTML = '';
+
+        posts.forEach(post => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${post.title}</td>
+            <td>${new Date(post.date).toLocaleDateString('tr-TR')}</td>
+            <td>
+              <button class="btn btn-sm btn-primary">Edit</button>
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        document.getElementById('postCount').textContent = posts.length;
+        document.getElementById('categoryCount').textContent = 1;
+        document.getElementById('commentCount').textContent = 0;  
+
+      } catch (error) {
+        console.error("Veriler yüklenemedi:", error);
+      }
+    }
+
+    loadPosts();
+
+    async function deletePost(id) { 
+  if (!confirm('Bu gönderiyi silmek istediğinize emin misiniz?')) return;
+
+  try {
+    const res = await fetch(`http://localhost:5000/api/posts/${id}`, {
+      method: 'DELETE',
+    });
+
+    if (!res.ok) {
+      const data = await res.json();
+      alert('Hata: ' + data.message);
+      return;
+    }
+
+    alert('Gönderi silindi.');
+    loadPosts();
+  } catch (error) {
+    alert('Sunucu hatası: ' + error.message);
+  }
+}
+
+async function loadPosts() {
+  try {
+    const res = await fetch('http://localhost:5000/api/posts');
+    const posts = await res.json();
+
+    const tbody = document.getElementById('postTableBody');
+    tbody.innerHTML = '';
+
+    posts.forEach(post => {
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td>
+      <a href="post-detail.html?id=${post.id}" class="post-title-link">
+        ${post.title}
+      </a>
+    </td>
+    <td>${new Date(post.date).toLocaleDateString('tr-TR')}</td>
+    <td>
+      <button class="btn btn-sm btn-edit edit-btn" data-id="${post.id}">Düzenle</button>
+      <button class="btn btn-sm btn-danger delete-btn" data-id="${post.id}">Sil</button>
+    </td>
+  `;
+  tbody.appendChild(row);
+});
+
+tbody.querySelectorAll('.delete-btn').forEach(btn => {
+  btn.addEventListener('click', () => deletePost(parseInt(btn.dataset.id)));
+});
+
+tbody.querySelectorAll('.edit-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = parseInt(btn.dataset.id);
+    window.location.href = `edit-post.html?id=${id}`;
+  });
+});
+
+
+    document.getElementById('postCount').textContent = posts.length;
+    document.getElementById('categoryCount').textContent = 1; 
+    document.getElementById('commentCount').textContent = 0;  
+
+  } catch (error) {
+    console.error("Veriler yüklenemedi:", error);
+  }
+}
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login-register.html';
+    });
+
+    window.onload = loadPosts;
+  </script>
+
+</body>
+</html>

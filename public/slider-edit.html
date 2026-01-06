@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Slider Düzenle - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background-color: #102a52;
+      color: #fff;
+      padding: 30px 20px;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-logout {
+      background-color: #1f4375;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #4466a2;
+    }
+
+    form input, form textarea {
+      margin-bottom: 15px;
+    }
+
+    .btn-primary {
+      background-color: #1f4375;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #4466a2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>4TAKADEMİ.COM</h2>
+    <a href="admin.html">Anasayfa</a>
+    <a href="posts.html">Gönderiler</a>
+    <a href="add-post.html">Gönderi Ekle</a>
+    <a href="slider-settings.html">Slider Yönetimi</a>
+    <a href="footer-settings.html">Footer Yönetimi</a>
+    <a href="countdown-settings.html">Geri Sayım</a>
+    <a href="settings.html">Ayarlar</a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar mb-4">
+      <h2>Slider Düzenle</h2>
+      <button class="btn-logout" id="logoutBtn">Çıkış yap</button>
+    </div>
+
+    <form id="editSliderForm" enctype="multipart/form-data">
+      <input type="text" id="title" name="title" class="form-control" placeholder="Başlık" required />
+      <textarea id="description" name="description" class="form-control" placeholder="Açıklama" rows="3" required></textarea>
+      <input type="text" id="link" name="link" class="form-control" placeholder="Link (isteğe bağlı)" />
+      <input type="file" id="image" name="image" class="form-control" />
+      <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+    </form>
+  </div>
+
+  <script>
+    const id = new URLSearchParams(window.location.search).get('id');
+    const form = document.getElementById('editSliderForm');
+
+    async function loadSlider() {
+      const res = await fetch(`http://localhost:5000/api/sliders`);
+      const sliders = await res.json();
+      const slider = sliders.find(s => s.id == id);
+
+      if (!slider) return alert("Slider bulunamadı.");
+
+      document.getElementById("title").value = slider.title;
+      document.getElementById("description").value = slider.description;
+      document.getElementById("link").value = slider.link || "";
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch(`http://localhost:5000/api/sliders/${id}`, {
+          method: 'PUT',
+          body: formData
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("Slider güncellendi.");
+          window.location.href = "slider-settings.html";
+        } else {
+          alert(data.message);
+        }
+      } catch (err) {
+        alert("Hata: " + err.message);
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login-register.html';
+    });
+
+    window.onload = loadSlider;
+  </script>
+
+</body>
+</html>
